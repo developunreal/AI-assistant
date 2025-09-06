@@ -1,0 +1,5 @@
+# Ignore ollama_data keys
+AI-Assistant-Dual-Lang/ollama_data/id_ed25519
+AI-Assistant-Dual-Lang/ollama_data/id_ed25519.pub
+AI-Assistant-Dual-Lang/ollama_data/*
+

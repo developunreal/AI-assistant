@@ -1,0 +1,43 @@
+services:
+  backend:
+    build: ./fastapi
+    container_name: hindi-assistant
+    ports:
+      - "8081:8081"
+    env_file:
+      - .env
+    depends_on:
+      - ollama
+
+  frontend:
+    build: ./frontend
+    container_name: hindi-chat-ui
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+      - "11444:11444"
+    volumes:
+      - ./ollama_data:/root/.ollama
+
+  ollama-init:
+    image: curlimages/curl:latest
+    depends_on:
+      - ollama
+    command: >
+      sh -c "
+        sleep 5 &&
+        curl -X POST http://ollama:11434/api/pull -d '{\"name\":\"llama3.2:latest\"}'
+      "
+    restart: "on-failure"
+
+networks:
+  default:
+    driver: bridge
+
